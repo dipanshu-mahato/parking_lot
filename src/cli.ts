@@ -1,12 +1,19 @@
 #!/usr/bin/env node
 import { createInterface } from 'node:readline';
-import { stdin, stdout } from 'process';
+import { stdin } from 'process';
 import fs from 'fs';
+import { App } from '.';
 
 class CLI {
+    private readonly app = new App();
+
     constructor(readonly arg?: string) { }
 
     async run(): Promise<void> {
+        /**
+         * In file mode, we want to throw an error and stop execution on unknown command.
+         * In interactive mode, we want to print an error message and continue.
+         */
         if (this.arg) {
             await this.runFile(this.arg);
         } else {
@@ -23,29 +30,31 @@ class CLI {
         for await (const line of rl) {
             const commmand = line.trim();
             if (!commmand) continue;
-
-            console.log("file line:", commmand);
-            // TODO: process the command
+            this.app.execute(commmand);
         }
     }
 
     private runInteractive(): void {
         const rl = createInterface({ input: stdin });
-
         rl.on("line", (line: string) => {
             const commmand = line.trim();
-            if (!commmand) {
-                return;
+
+            if (!commmand) return;
+
+            try {
+                if (commmand === "exit") rl.close();
+                else this.app.execute(commmand);
             }
-
-            console.log("interactive:", commmand);
-            // TODO: process the command
-
-            if (commmand === "exit") rl.close();
+            catch (err) {
+                if (err instanceof Error) {
+                    console.error("Error:", err.message);
+                } else {
+                    console.error("Error:", err);
+                }
+            }
         });
 
         rl.on("close", () => {
-            console.log("exiting...");
             process.exit(0);
         });
     }
