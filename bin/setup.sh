@@ -15,9 +15,9 @@ usage() {
 Usage: $0 [OPTIONS]
 
 Options:
-  -f    Remove existing dist folder if not empty, then rebuild.
-  -s    Skip running npm test before build.
-  -h    Show this help message and exit.
+  -f    Removes existing build, and rebuilds.
+  -s    Skip tests.
+  -h    Show help.
 
 Examples:
   $0

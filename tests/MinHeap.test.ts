@@ -71,7 +71,7 @@ describe("MinHeap- Stress Tests", () => {
 
   it("maintains min-heap property with random inserts", () => {
     const h = new MinHeap();
-    const arr = Array.from({ length: 1000 }, () => Math.floor(Math.random() * 1000));
+    const arr = Array.from({ length: 10000 }, () => Math.floor(Math.random() * 1000));
     
     arr.forEach(num => h.push(num));
 
