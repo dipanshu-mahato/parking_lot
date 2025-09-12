@@ -30,7 +30,20 @@ class CLI {
         for await (const line of rl) {
             const commmand = line.trim();
             if (!commmand) continue;
-            this.app.execute(commmand);
+
+            try {
+                const result = this.app.execute(commmand);
+                console.log(result);
+            }
+            catch (err) {
+                if (err instanceof Error) {
+                    console.error("Error:", err.message);
+                } else {
+                    console.error("Error:", err);
+                }
+                rl.close();
+                process.exit(1); // Exit on first error in file mode
+            }
         }
     }
 
@@ -38,12 +51,16 @@ class CLI {
         const rl = createInterface({ input: stdin });
         rl.on("line", (line: string) => {
             const commmand = line.trim();
-
             if (!commmand) return;
 
             try {
-                if (commmand === "exit") rl.close();
-                else this.app.execute(commmand);
+                if (commmand === "exit") {
+                    rl.close();
+                    return;
+                }
+
+                const result = this.app.execute(commmand);
+                console.log(result);
             }
             catch (err) {
                 if (err instanceof Error) {
