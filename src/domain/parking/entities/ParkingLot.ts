@@ -3,6 +3,8 @@ import { MinHeap } from "../../../utils/MinHeap";
 
 /**
  * Represents a parking lot with a fixed number of slots.
+ * Each slot can hold one car.
+ * Provides methods to park and leave cars, and query the status of the parking lot.
  */
 class ParkingLot {
   private slots = new Map<number, Car>();

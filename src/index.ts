@@ -15,17 +15,6 @@ export class App {
     execute(line: string): string | Error {
         const [cmd, ...argv] = line.trim().split(/\s+/); // split by whitespace
 
-        // let pl = new ParkingLot(5);
-        // let c1 = new Car("KA-01-HH-1234", "White");
-        // let c2 = new Car("KA-01-HH-1235", "White");
-        // let c3 = new Car("KA-01-HH-1232", "White");
-
-        // pl.park(c1);
-        // pl.park(c2);
-        // pl.park(c3);
-        // pl.leave(2);
-
-        // console.log(pl.getStatus());
         if (!cmd) throw Error("Empty command");
 
         switch (cmd) {

@@ -1,4 +1,3 @@
-
 /**
  * Min-Heap implementation to manage free parking slots efficiently.
  * This allows us to always allocate the lowest numbered available slot.

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+
 import { createInterface } from 'node:readline';
 import { stdin } from 'process';
 import fs from 'fs';

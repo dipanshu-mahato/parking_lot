@@ -6,6 +6,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "jest --passWithNoTests",
+    "test:coverage": "jest --coverage",
     "start": "node dist/cli.js",
     "dev:no_file": "nodemon --exec ts-node src/cli.ts",
     "dev:with_file": "nodemon --exec ts-node src/cli.ts ./bin/file_input.txt"
