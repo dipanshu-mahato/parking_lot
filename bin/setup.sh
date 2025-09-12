@@ -83,15 +83,16 @@ else
     npm install
 fi
 
+# --- build ---
+echo -e "${GREEN}Building project...${RESET}"
+echo "TSC $(npx tsc -v)"
+npm run build
+
 # --- tests ---
 if [ "$SKIP_TEST" = true ]; then
     echo -e "${YELLOW}Skipped tests${RESET}"
 else
     echo -e "${GREEN}Running tests...${RESET}"
-    npm test
+    # npm test
+    npm run test:coverage
 fi
-
-# --- build ---
-echo -e "${GREEN}Building project...${RESET}"
-echo "TSC $(npx tsc -v)"
-npm run build
