@@ -108,13 +108,5 @@ File Mode: `node dist/cli.js bin/file_input.txt`
 <br/>
 Interactive Mode: `node dist/cli.js`
 
-## Contact
-
-
-- 📞 **Phone:** [+91 86705 30322](tel:+918670530322)  
-- 📧 **Email:** [dipanshumahato@gmail.com](mailto:dipanshumahato@gmail.com)  
-- 💼 **LinkedIn:** [LinkedIn](https://www.linkedin.com/in/dipanshu-mahato)
-- 📄 **Resume:** [Click here to view resume](https://drive.google.com/file/d/12hDGLA_cS2VThrIP3wopNzHmWnOygzlq/view?usp=sharing)
-
 
 Thank you
